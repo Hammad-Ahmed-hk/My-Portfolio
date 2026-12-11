@@ -17,9 +17,14 @@ My personal portfolio site: a single-page site about me, my skills and my projec
 
 | Project | Code |
 |---|---|
+| YOLOv8 Object Detection | [yolov8-object-detection](https://github.com/Hammad-Ahmed-hk/yolov8-object-detection) |
+| Sign Language Recognition | [Sign-Language-Recognition](https://github.com/Hammad-Ahmed-hk/Sign-Language-Recognition) |
+| CineRead: Sentiment Analysis | [RNN-IMDB-Sentiment-Analysis](https://github.com/Hammad-Ahmed-hk/RNN-IMDB-Sentiment-Analysis) |
+| BirdCLEF+ 2026 (Kaggle) | [DeepLearning](https://github.com/Hammad-Ahmed-hk/DeepLearning) |
+| Fraud Shield | [credit-card-fraud-detection](https://github.com/Hammad-Ahmed-hk/credit-card-fraud-detection) |
 | House Price Prediction | [House_Price_Prediction_model](https://github.com/Hammad-Ahmed-hk/House_Price_Prediction_model) |
-| Skin Cancer Detection | [Skin_Cancer_Detection](https://github.com/Hammad-Ahmed-hk/Skin_Cancer_Detection) |
-| Vehicle Price Detection, Email Classification System, Weather Analytics Dashboard, Customer Segmentation Analysis | Cards present; code links are placeholders for now |
+
+Every card links to a real repository, and the figures quoted match each project's README.
 
 ## More of my work on GitHub
 
