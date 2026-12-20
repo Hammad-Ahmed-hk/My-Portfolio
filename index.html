@@ -3,35 +3,40 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/png" href="download.png"> 
-    <title>Portfolio | Software Engineer & Data Scientist</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" type="image/png" href="download.png">
+    <title>Hammad Ahmed | Software Engineer &amp; Data Scientist</title>
+    <meta name="description" content="Portfolio of Hammad Ahmed, a Software Engineering student focused on machine learning, deep learning and data science. Browse projects in computer vision, NLP and predictive modelling.">
+    <meta name="author" content="Hammad Ahmed">
+    <meta name="theme-color" content="#020c1b">
+    <link rel="canonical" href="https://hammad-ahmed-hk.github.io/My-Portfolio/">
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Hammad Ahmed | Software Engineer &amp; Data Scientist">
+    <meta property="og:description" content="Software Engineering student building machine learning, deep learning and data science projects.">
+    <meta property="og:url" content="https://hammad-ahmed-hk.github.io/My-Portfolio/">
+    <meta property="og:image" content="https://hammad-ahmed-hk.github.io/My-Portfolio/Madoo.webp">
+    <meta name="twitter:card" content="summary">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Styles: Tailwind is pre-built (npm run build:css), so no CDN script runs in production -->
+    <link rel="stylesheet" href="assets/tailwind.css">
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        navy: '#0a192f',
-                        darkNavy: '#020c1b',
-                        slate: '#8892b0',
-                        lightSlate: '#a8b2d1',
-                        lightBlue: '#64ffda',
-                        cyan: '#00d4ff',
-                        techCyan: '#00bcd4'
-                    },
-                    fontFamily: {
-                        mono: ['Fira Code', 'Monaco', 'Courier New', 'monospace'],
-                        sans: ['Inter', 'system-ui', 'sans-serif']
-                    }
-                }
-            }
-        }
-    </script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js" defer></script>
+
+    <!-- Without JavaScript, show everything instead of a permanent loader / hidden content -->
+    <noscript>
+        <style>
+            #preloader { display: none !important; }
+            [data-aos] { opacity: 1 !important; transform: none !important; }
+        </style>
+    </noscript>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap');
         
         * {
             margin: 0;
@@ -178,6 +183,7 @@
         /* Glass Effect */
         .glass {
             background: rgba(17, 34, 64, 0.7);
+            -webkit-backdrop-filter: blur(10px);
             backdrop-filter: blur(10px);
             border: 1px solid rgba(100, 255, 218, 0.1);
         }
@@ -259,11 +265,13 @@
         /* Mobile Menu */
         .mobile-menu {
             transform: translateX(100%);
-            transition: transform 0.3s ease;
+            visibility: hidden;
+            transition: transform 0.3s ease, visibility 0.3s ease;
         }
         
         .mobile-menu.active {
             transform: translateX(0);
+            visibility: visible;
         }
         
         /* Particle Effect Container */
@@ -333,9 +341,86 @@
             background: rgba(100, 255, 218, 0.3);
             color: #fff;
         }
+
+        /* ---------- Responsive refinements ---------- */
+        html {
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
+        }
+
+        img {
+            max-width: 100%;
+        }
+
+        /* Dim overlay behind the mobile menu */
+        .mobile-overlay {
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .mobile-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Stop the page scrolling behind the open mobile menu */
+        body.menu-open {
+            overflow: hidden;
+        }
+
+        /* Hover lift effects only where a real hover exists (no "sticky" hover on touch screens) */
+        @media (hover: none) {
+            .project-card:hover,
+            .social-icon:hover,
+            .tech-tag:hover {
+                transform: none;
+            }
+
+            .project-card:hover {
+                box-shadow: none;
+            }
+        }
+
+        /* Small phones */
+        @media (max-width: 480px) {
+            .glow {
+                box-shadow: 0 0 20px rgba(100, 255, 218, 0.25);
+            }
+
+            .grid-pattern {
+                background-size: 32px 32px;
+            }
+        }
+
+        /* Short landscape screens (phone turned sideways) */
+        @media (max-height: 520px) and (orientation: landscape) {
+            .scroll-indicator {
+                display: none;
+            }
+        }
+
+        /* Respect reduced-motion preferences */
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+
+            .particles {
+                display: none;
+            }
+        }
     </style>
 </head>
 <body class="bg-darkNavy">
+    <a href="#about" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-navy focus:text-lightBlue focus:px-4 focus:py-2 focus:rounded">Skip to content</a>
+
     <!-- Preloader -->
     <div id="preloader" class="fixed inset-0 z-50 flex items-center justify-center bg-darkNavy">
         <div class="text-center">
@@ -349,7 +434,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16 md:h-20">
                 <!-- Logo -->
-                <a href="#" class="flex items-center space-x-2">
+                <a href="#" class="flex items-center space-x-2" aria-label="Back to top">
                     <div class="w-10 h-10 rounded-lg bg-navy flex items-center justify-center border border-lightBlue">
                         <span class="text-lightBlue font-bold text-xl">HK</span>
                     </div>
@@ -366,29 +451,33 @@
                 </div>
                 
                 <!-- Mobile Menu Button -->
-                <button id="mobileMenuBtn" class="md:hidden text-slate hover:text-lightBlue">
+                <button id="mobileMenuBtn" class="md:hidden p-2 -mr-2 text-slate hover:text-lightBlue" aria-label="Open menu" aria-controls="mobileMenu" aria-expanded="false">
                     <i class="fas fa-bars text-2xl"></i>
                 </button>
             </div>
         </div>
         
-        <!-- Mobile Menu -->
-        <div id="mobileMenu" class="mobile-menu fixed top-0 right-0 h-full w-64 bg-navy md:hidden">
-            <div class="p-6">
-                <button id="closeMobileMenu" class="absolute top-4 right-4 text-slate hover:text-lightBlue">
-                    <i class="fas fa-times text-2xl"></i>
-                </button>
-                <div class="mt-12 flex flex-col space-y-6">
-                    <a href="#about" class="text-slate hover:text-lightBlue transition-colors font-medium text-lg">About</a>
-                    <a href="#skills" class="text-slate hover:text-lightBlue transition-colors font-medium text-lg">Skills</a>
-                    <a href="#projects" class="text-slate hover:text-lightBlue transition-colors font-medium text-lg">Projects</a>
-                    <a href="#journey" class="text-slate hover:text-lightBlue transition-colors font-medium text-lg">Journey</a>
-                    <a href="#contact" class="btn-primary px-4 py-2 rounded font-medium text-center">Contact</a>
-                </div>
-            </div>
-        </div>
     </nav>
 
+    <!-- Mobile Menu (kept outside <nav>: the nav's backdrop-filter would otherwise make
+         this "fixed" panel size itself to the 64px nav bar instead of the screen) -->
+    <div id="mobileOverlay" class="mobile-overlay fixed inset-0 z-40 bg-black/60 md:hidden"></div>
+    <div id="mobileMenu" class="mobile-menu fixed inset-y-0 right-0 z-50 w-64 max-w-[80vw] overflow-y-auto bg-navy md:hidden">
+        <div class="p-6">
+            <button id="closeMobileMenu" class="absolute top-4 right-4 p-2 text-slate hover:text-lightBlue" aria-label="Close menu">
+                <i class="fas fa-times text-2xl"></i>
+            </button>
+            <div class="mt-12 flex flex-col space-y-6">
+                <a href="#about" class="text-slate hover:text-lightBlue transition-colors font-medium text-lg">About</a>
+                <a href="#skills" class="text-slate hover:text-lightBlue transition-colors font-medium text-lg">Skills</a>
+                <a href="#projects" class="text-slate hover:text-lightBlue transition-colors font-medium text-lg">Projects</a>
+                <a href="#journey" class="text-slate hover:text-lightBlue transition-colors font-medium text-lg">Journey</a>
+                <a href="#contact" class="btn-primary px-4 py-2 rounded font-medium text-center">Contact</a>
+            </div>
+        </div>
+    </div>
+
+    <main>
     <!-- Hero Section -->
     <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden">
         <!-- Background Effects -->
@@ -402,7 +491,7 @@
         <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-techCyan/10 rounded-full blur-3xl float"></div>
         <div class="absolute bottom-1/4 right-1/4 w-80 h-80 bg-lightBlue/10 rounded-full blur-3xl float" style="animation-delay: -3s;"></div>
         
-        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-28 md:py-0 text-center">
             <!-- Greeting -->
             <div data-aos="fade-down" data-aos-delay="200" class="mb-4">
                 <span class="text-techCyan font-mono text-sm md:text-base">// Hello, World!</span>
@@ -444,7 +533,7 @@
             </div>
             
             <!-- Scroll Indicator -->
-            <div data-aos="fade-up" data-aos-delay="1400" class="absolute bottom-10 left-1/2 transform -translate-x-1/2">
+            <div data-aos="fade-up" data-aos-delay="1400" class="scroll-indicator absolute bottom-6 md:bottom-10 left-1/2 transform -translate-x-1/2">
                 <a href="#about" class="flex flex-col items-center text-slate hover:text-lightBlue transition-colors">
                     <span class="text-xs mb-2 font-mono">Scroll Down</span>
                     <i class="fas fa-chevron-down animate-bounce"></i>
@@ -455,16 +544,16 @@
         <!-- Side Social Links -->
         <div class="hidden lg:block fixed left-8 bottom-0">
             <div class="flex flex-col items-center space-y-6">
-                <a href="https://github.com/Hammad-Ahmed-hk" target="_blank" rel="noopener noreferrer" class="social-icon text-slate text-2xl hover:text-lightBlue">
+                <a href="https://github.com/Hammad-Ahmed-hk" target="_blank" rel="noopener noreferrer" class="social-icon text-slate text-2xl hover:text-lightBlue" aria-label="GitHub">
                     <i class="fab fa-github"></i>
                 </a>
-                <a href="https://www.linkedin.com/in/hammad-ahmed-1a689735b?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" class="social-icon text-slate text-2xl hover:text-lightBlue">
+                <a href="https://www.linkedin.com/in/hammad-ahmed-1a689735b" target="_blank" rel="noopener noreferrer" class="social-icon text-slate text-2xl hover:text-lightBlue" aria-label="LinkedIn">
                     <i class="fab fa-linkedin"></i>
                 </a>
-                <a href="https://twitter.com/HammadA42837786" target="_blank" rel="noopener noreferrer" class="social-icon text-slate text-2xl hover:text-lightBlue">
+                <a href="https://twitter.com/HammadA42837786" target="_blank" rel="noopener noreferrer" class="social-icon text-slate text-2xl hover:text-lightBlue" aria-label="Twitter">
                     <i class="fab fa-twitter"></i>
                 </a>
-                <a href="mailto:hammadahmeduajk@gmail.com" class="social-icon text-slate text-2xl hover:text-lightBlue">
+                <a href="mailto:hammadahmeduajk@gmail.com" class="social-icon text-slate text-2xl hover:text-lightBlue" aria-label="Email">
                     <i class="fas fa-envelope"></i>
                 </a>
                 <div class="w-px h-24 bg-slate/30"></div>
@@ -474,7 +563,7 @@
         <!-- Side Email -->
         <div class="hidden lg:block fixed right-8 bottom-0">
             <div class="flex flex-col items-center">
-                <a href="mailto:hammadahmeduajk@gmail.com" class="text-slate hover:text-lightBlue font-mono text-sm writing-mode-vertical" style="writing-mode: vertical-rl;">
+                <a href="mailto:hammadahmeduajk@gmail.com" class="text-slate hover:text-lightBlue font-mono text-sm" style="writing-mode: vertical-rl;">
                     hammadahmeduajk@gmail.com
                 </a>
                 <div class="w-px h-24 bg-slate/30 mt-6"></div>
@@ -564,18 +653,19 @@
                                         <!-- Glowing Circular Profile Image -->
                                         <div class="w-32 h-32 mx-auto mb-4 rounded-full bg-gradient-to-br from-techCyan to-lightBlue p-1 glow">
                                             <div class="relative w-full h-full rounded-full bg-navy flex items-center justify-center overflow-hidden">
-                                                <img id="profileImage" src="Madoo.png" alt="Profile" class="w-full h-full object-cover z-10">
+                                                <img id="profileImage" src="Madoo.webp" alt="Portrait of Hammad Ahmed" width="640" height="690" decoding="async" class="w-full h-full object-cover z-10">
                                             </div>
                                         </div>
                                         
-                                        <p class="text-slate font-mono text-sm">Profile Image</p>
+                                        <p class="text-white font-semibold">Hammad Ahmed</p>
+                                        <p class="text-slate font-mono text-sm mt-1">Software Engineer &amp; Data Scientist</p>
                                     </div>
                                 </div>
                             </div>
                         </div>
                         
                         <!-- Floating Stats Cards -->
-                        <div class="absolute -top-4 -right-4 glass px-4 py-3 rounded-lg float" data-aos="zoom-in" data-aos-delay="600">
+                        <div class="absolute -top-4 right-0 sm:-right-4 glass px-3 py-2 sm:px-4 sm:py-3 rounded-lg float text-sm sm:text-base" data-aos="zoom-in" data-aos-delay="600">
                             <div class="flex items-center space-x-2">
                                 <i class="fas fa-project-diagram text-techCyan"></i>
                                 <span class="text-white font-bold stat-number" data-target="15">0</span>
@@ -583,7 +673,7 @@
                             </div>
                         </div>
                         
-                        <div class="absolute -bottom-4 -left-4 glass px-4 py-3 rounded-lg float" style="animation-delay: -2s;" data-aos="zoom-in" data-aos-delay="800">
+                        <div class="absolute -bottom-4 left-0 sm:-left-4 glass px-3 py-2 sm:px-4 sm:py-3 rounded-lg float text-sm sm:text-base" style="animation-delay: -2s;" data-aos="zoom-in" data-aos-delay="800">
                             <div class="flex items-center space-x-2">
                                 <i class="fas fa-certificate text-techCyan"></i>
                                 <span class="text-white font-bold stat-number" data-target="8">0</span>
@@ -610,7 +700,7 @@
             
             <div class="grid lg:grid-cols-3 gap-8">
                 <!-- Programming Languages -->
-                <div class="glass rounded-2xl p-8" data-aos="fade-up" data-aos-delay="200">
+                <div class="glass rounded-2xl p-5 sm:p-8" data-aos="fade-up" data-aos-delay="200">
                     <div class="flex items-center mb-6">
                         <div class="w-12 h-12 rounded-lg bg-techCyan/20 flex items-center justify-center mr-4">
                             <i class="fas fa-code text-techCyan text-xl"></i>
@@ -666,7 +756,7 @@
                 </div>
                 
                 <!-- Data Science & ML -->
-                <div class="glass rounded-2xl p-8" data-aos="fade-up" data-aos-delay="400">
+                <div class="glass rounded-2xl p-5 sm:p-8" data-aos="fade-up" data-aos-delay="400">
                     <div class="flex items-center mb-6">
                         <div class="w-12 h-12 rounded-lg bg-techCyan/20 flex items-center justify-center mr-4">
                             <i class="fas fa-brain text-techCyan text-xl"></i>
@@ -722,7 +812,7 @@
                 </div>
                 
                 <!-- Frameworks & Tools -->
-                <div class="glass rounded-2xl p-8" data-aos="fade-up" data-aos-delay="600">
+                <div class="glass rounded-2xl p-5 sm:p-8" data-aos="fade-up" data-aos-delay="600">
                     <div class="flex items-center mb-6">
                         <div class="w-12 h-12 rounded-lg bg-techCyan/20 flex items-center justify-center mr-4">
                             <i class="fas fa-toolbox text-techCyan text-xl"></i>
@@ -995,7 +1085,7 @@
             
             <!-- View More Button -->
             <div class="text-center mt-12" data-aos="fade-up" data-aos-delay="800">
-                <a href="http://github.com/Hammad-Ahmed-hk" target="_blank" rel="noopener noreferrer" class="btn-primary px-8 py-3 rounded font-medium inline-flex items-center">
+                <a href="https://github.com/Hammad-Ahmed-hk" target="_blank" rel="noopener noreferrer" class="btn-primary px-8 py-3 rounded font-medium inline-flex items-center">
                     <i class="fab fa-github mr-2"></i> View All Projects
                 </a>
             </div>
@@ -1035,7 +1125,7 @@
                                 <div class="flex items-center mb-4">
                                     <span class="bg-techCyan/20 text-techCyan text-xs px-3 py-1 rounded-full font-mono">Current</span>
                                 </div>
-                                <h3 class="text-xl font-bold text-white mb-2">6th Semester - Software Engineering</h3>
+                                <h3 class="text-xl font-bold text-white mb-2">7th Semester - Software Engineering</h3>
                                 <p class="text-techCyan font-medium mb-3">University of Azad Jammu and Kashmir</p>
                                 <p class="text-slate text-sm leading-relaxed">
                                     Deep diving into advanced algorithms, data structures, and software architecture. 
@@ -1057,7 +1147,7 @@
                         <div class="hidden md:block md:w-1/2"></div>
                         
                         <!-- Content Right -->
-                        <div class="md:w-1/2 md:pl-12 pl-8 md:pl-12">
+                        <div class="md:w-1/2 pl-8 md:pl-12">
                             <div class="glass rounded-xl p-6 hover:glow-sm transition-all duration-300">
                                 <div class="flex items-center mb-4">
                                     <span class="bg-lightBlue/20 text-lightBlue text-xs px-3 py-1 rounded-full font-mono">2026</span>
@@ -1105,7 +1195,7 @@
                         <div class="hidden md:block md:w-1/2"></div>
                         
                         <!-- Content Right -->
-                        <div class="md:w-1/2 md:pl-12 pl-8 md:pl-12">
+                        <div class="md:w-1/2 pl-8 md:pl-12">
                             <div class="glass rounded-xl p-6 hover:glow-sm transition-all duration-300">
                                 <div class="flex items-center mb-4">
                                     <span class="bg-lightBlue/20 text-lightBlue text-xs px-3 py-1 rounded-full font-mono">2025</span>
@@ -1198,7 +1288,7 @@
                             </div>
                             <div>
                                 <p class="text-slate text-sm">Email</p>
-                                <a href="mailto:hammadahmeduajk@gmail.com" class="text-white hover:text-techCyan transition-colors">hammadahmeduajk@gmail.com</a>
+                                <a href="mailto:hammadahmeduajk@gmail.com" class="text-white hover:text-techCyan transition-colors break-all">hammadahmeduajk@gmail.com</a>
                             </div>
                         </div>
                         
@@ -1208,7 +1298,7 @@
                             </div>
                             <div>
                                 <p class="text-slate text-sm">Location</p>
-                                <p class="text-white">Muzaffrabad,AK</p>
+                                <p class="text-white">Muzaffarabad, Azad Kashmir</p>
                             </div>
                         </div>
                     </div>
@@ -1216,20 +1306,20 @@
                     <!-- Social Links -->
                     <div class="mt-10">
                         <p class="text-slate mb-4">Connect with me</p>
-                        <div class="flex space-x-4">
-                            <a href="https://github.com/Hammad-Ahmed-hk" target="_blank" rel="noopener noreferrer" class="w-12 h-12 rounded-lg glass flex items-center justify-center social-icon text-slate text-xl hover:text-lightBlue">
+                        <div class="flex flex-wrap gap-4">
+                            <a href="https://github.com/Hammad-Ahmed-hk" target="_blank" rel="noopener noreferrer" class="w-12 h-12 rounded-lg glass flex items-center justify-center social-icon text-slate text-xl hover:text-lightBlue" aria-label="GitHub">
                                 <i class="fab fa-github"></i>
                             </a>
-                            <a href="https://www.linkedin.com/in/hammad-ahmed-1a689735b?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" class="w-12 h-12 rounded-lg glass flex items-center justify-center social-icon text-slate text-xl hover:text-lightBlue">
+                            <a href="https://www.linkedin.com/in/hammad-ahmed-1a689735b" target="_blank" rel="noopener noreferrer" class="w-12 h-12 rounded-lg glass flex items-center justify-center social-icon text-slate text-xl hover:text-lightBlue" aria-label="LinkedIn">
                                 <i class="fab fa-linkedin"></i>
                             </a>
-                            <a href="https://twitter.com/HammadA42837786" target="_blank" rel="noopener noreferrer" class="w-12 h-12 rounded-lg glass flex items-center justify-center social-icon text-slate text-xl hover:text-lightBlue">
+                            <a href="https://twitter.com/HammadA42837786" target="_blank" rel="noopener noreferrer" class="w-12 h-12 rounded-lg glass flex items-center justify-center social-icon text-slate text-xl hover:text-lightBlue" aria-label="Twitter">
                                 <i class="fab fa-twitter"></i>
                             </a>
-                            <a href="https://medium.com/@hammadahmeduajk" target="_blank" rel="noopener noreferrer" class="w-12 h-12 rounded-lg glass flex items-center justify-center social-icon text-slate text-xl hover:text-lightBlue">
+                            <a href="https://medium.com/@hammadahmeduajk" target="_blank" rel="noopener noreferrer" class="w-12 h-12 rounded-lg glass flex items-center justify-center social-icon text-slate text-xl hover:text-lightBlue" aria-label="Medium">
                                 <i class="fab fa-medium"></i>
                             </a>
-                            <a href="https://kaggle.com/hammadahmeduajk" target="_blank" rel="noopener noreferrer" class="w-12 h-12 rounded-lg glass flex items-center justify-center social-icon text-slate text-xl hover:text-lightBlue">
+                            <a href="https://kaggle.com/hammadahmeduajk" target="_blank" rel="noopener noreferrer" class="w-12 h-12 rounded-lg glass flex items-center justify-center social-icon text-slate text-xl hover:text-lightBlue" aria-label="Kaggle">
                                 <i class="fab fa-kaggle"></i>
                             </a>
                         </div>
@@ -1238,7 +1328,7 @@
                 
                 <!-- Contact Form -->
                 <div data-aos="fade-left" data-aos-delay="400">
-                    <form id="contactForm" class="glass rounded-2xl p-8">
+                    <form id="contactForm" action="mailto:hammadahmeduajk@gmail.com" method="post" enctype="text/plain" class="glass rounded-2xl p-5 sm:p-8">
                         <div class="space-y-6">
                             <!-- Name Field -->
                             <div>
@@ -1273,29 +1363,31 @@
                     </form>
                     
                     <!-- Success Message (Hidden by default) -->
-                    <div id="successMessage" class="hidden mt-6 glass rounded-xl p-6 text-center">
+                    <div id="successMessage" role="status" aria-live="polite" class="hidden mt-6 glass rounded-xl p-6 text-center">
                         <div class="w-16 h-16 rounded-full bg-green-500/20 flex items-center justify-center mx-auto mb-4">
                             <i class="fas fa-check text-green-400 text-2xl"></i>
                         </div>
-                        <h4 class="text-white font-bold text-lg mb-2">Message Sent!</h4>
-                        <p class="text-slate">Thank you for reaching out. I'll get back to you soon!</p>
+                        <h4 class="text-white font-bold text-lg mb-2">Almost there!</h4>
+                        <p class="text-slate">Your email app should open with the message ready to send. If it doesn't, write to me directly at <a href="mailto:hammadahmeduajk@gmail.com" class="text-techCyan hover:underline">hammadahmeduajk@gmail.com</a>.</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
+    </main>
+
     <!-- Footer -->
     <footer class="relative py-10 border-t border-slate/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row items-center justify-between">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
                 <!-- Logo & Copyright -->
-                <div class="flex items-center space-x-4 mb-4 md:mb-0">
+                <div class="flex flex-col sm:flex-row items-center gap-3 sm:space-x-4">
                     <div class="w-10 h-10 rounded-lg bg-navy flex items-center justify-center border border-lightBlue">
                         <span class="text-lightBlue font-bold text-xl">H</span>
                     </div>
                     <p class="text-slate text-sm">
-                        © 2026 Hammad Ahmed. Built with <i class="fas fa-heart text-red-400"></i> and <i class="fas fa-code text-techCyan"></i>
+                        © <span id="year">2026</span> Hammad Ahmed. Built with <i class="fas fa-heart text-red-400"></i> and <i class="fas fa-code text-techCyan"></i>
                     </p>
                 </div>
                 
@@ -1310,12 +1402,14 @@
 
     <!-- JavaScript -->
     <script>
-        // Initialize AOS
-        AOS.init({
+        // Initialize AOS (script is deferred, so wait for DOMContentLoaded)
+        document.addEventListener('DOMContentLoaded', () => {
+        if (window.AOS) AOS.init({
             duration: 800,
             easing: 'ease-out-cubic',
             once: true,
             offset: 100
+        });
         });
         
         // Preloader
@@ -1327,26 +1421,6 @@
             }, 500);
         });
 
-        // Profile Picture Upload Logic (Kept variables to prevent JS errors, but functionality is no longer needed for the static image)
-        const dpUpload = document.getElementById('dpUpload');
-        const profileImage = document.getElementById('profileImage');
-        const profileIcon = document.getElementById('profileIcon');
-
-        if(dpUpload) {
-            dpUpload.addEventListener('change', function(e) {
-                const file = e.target.files[0];
-                if (file) {
-                    const reader = new FileReader();
-                    reader.onload = function(event) {
-                        if(profileImage) profileImage.src = event.target.result;
-                        if(profileImage) profileImage.classList.remove('hidden');
-                        if(profileIcon) profileIcon.classList.add('hidden');
-                    }
-                    reader.readAsDataURL(file);
-                }
-            });
-        }
-        
         // Typing Effect
         const typedTexts = [
             'Software Engineer',
@@ -1393,20 +1467,30 @@
         const mobileMenuBtn = document.getElementById('mobileMenuBtn');
         const closeMobileMenu = document.getElementById('closeMobileMenu');
         const mobileMenu = document.getElementById('mobileMenu');
-        
-        mobileMenuBtn.addEventListener('click', () => {
-            mobileMenu.classList.add('active');
-        });
-        
-        closeMobileMenu.addEventListener('click', () => {
-            mobileMenu.classList.remove('active');
-        });
-        
+        const mobileOverlay = document.getElementById('mobileOverlay');
+
+        function setMobileMenu(open) {
+            mobileMenu.classList.toggle('active', open);
+            mobileOverlay.classList.toggle('active', open);
+            document.body.classList.toggle('menu-open', open);
+            mobileMenuBtn.setAttribute('aria-expanded', String(open));
+        }
+
+        mobileMenuBtn.addEventListener('click', () => setMobileMenu(true));
+        closeMobileMenu.addEventListener('click', () => setMobileMenu(false));
+        mobileOverlay.addEventListener('click', () => setMobileMenu(false));
+
         // Close mobile menu when clicking on links
         mobileMenu.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => {
-                mobileMenu.classList.remove('active');
-            });
+            link.addEventListener('click', () => setMobileMenu(false));
+        });
+
+        // Close with Escape, and if the screen grows past the mobile breakpoint
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') setMobileMenu(false);
+        });
+        window.matchMedia('(min-width: 768px)').addEventListener('change', (e) => {
+            if (e.matches) setMobileMenu(false);
         });
         
         // Skill Bar Animation
@@ -1474,42 +1558,45 @@
             particlesContainer.appendChild(particle);
         }
         
-        // Contact Form Handling
+        // Contact Form: opens the visitor's email app with the message pre-filled.
+        // (This is a static site with no backend, so nothing is sent from the page itself.)
         const contactForm = document.getElementById('contactForm');
         const successMessage = document.getElementById('successMessage');
-        
+        const CONTACT_EMAIL = 'hammadahmeduajk@gmail.com';
+
         contactForm.addEventListener('submit', function(e) {
             e.preventDefault();
-            
-            // Get form data
-            const formData = new FormData(contactForm);
-            const data = Object.fromEntries(formData);
-            
-            // Simulate form submission
-            const submitBtn = contactForm.querySelector('button[type="submit"]');
-            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Sending...';
-            submitBtn.disabled = true;
-            
+
+            const data = Object.fromEntries(new FormData(contactForm));
+            const body = `${data.message}
+
+--
+${data.name}
+${data.email}`;
+            const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(data.subject)}&body=${encodeURIComponent(body)}`;
+
+            window.location.href = mailto;
+
+            contactForm.style.display = 'none';
+            successMessage.classList.remove('hidden');
+
             setTimeout(() => {
-                contactForm.style.display = 'none';
-                successMessage.classList.remove('hidden');
-                
-                // Reset form after 3 seconds
-                setTimeout(() => {
-                    contactForm.reset();
-                    contactForm.style.display = 'block';
-                    successMessage.classList.add('hidden');
-                    submitBtn.innerHTML = '<span>Send Message</span><i class="fas fa-paper-plane ml-2"></i>';
-                    submitBtn.disabled = false;
-                }, 3000);
-            }, 1500);
+                contactForm.reset();
+                contactForm.style.display = 'block';
+                successMessage.classList.add('hidden');
+            }, 8000);
         });
-        
+
         // Smooth Scroll for Navigation
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function(e) {
                 e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
+                const href = this.getAttribute('href');
+                if (href === '#') {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    return;
+                }
+                const target = document.querySelector(href);
                 if (target) {
                     const offsetTop = target.offsetTop - 80;
                     window.scrollTo({
