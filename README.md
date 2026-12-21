@@ -11,7 +11,7 @@ My personal portfolio site: a single-page site about me, my skills and my projec
 - **Technical skills:** languages, ML and data science, frameworks and tools
 - **Journey:** timeline of my path so far
 - **Featured projects:** project cards with short descriptions
-- **Contact:** social links
+- **Contact:** email form and social links
 
 ## Projects shown on the site
 
@@ -37,11 +37,11 @@ Every card links to a real repository, and the figures quoted match each project
 
 ## Tech stack
 
-HTML5, Tailwind CSS (CDN), JavaScript, [AOS](https://michalsnik.github.io/aos/) scroll animations, Font Awesome icons.
+HTML5, [Tailwind CSS](https://tailwindcss.com/) (pre-built, no CDN script in production), JavaScript, [AOS](https://michalsnik.github.io/aos/) scroll animations, Font Awesome icons.
 
 ## Run locally
 
-No build step is needed. Clone the repo and open `index.html`, or serve it:
+The compiled stylesheet (`assets/tailwind.css`) is committed, so the site works as-is. Clone the repo and open `index.html`, or serve it:
 
 ```bash
 git clone https://github.com/Hammad-Ahmed-hk/My-Portfolio.git
@@ -49,15 +49,23 @@ cd My-Portfolio
 python -m http.server 8000   # then visit http://localhost:8000
 ```
 
+### Changing the design
+
+If you add or change Tailwind classes in `index.html`, rebuild the stylesheet and commit the result:
+
+```bash
+npm install
+npm run build:css    # or: npm run watch:css
+```
+
+## Notes
+
+- The contact form opens the visitor's email app with the message pre-filled. The site is static, so nothing is sent from the page itself.
+- The profile photo is served as an optimised WebP (`Madoo.webp`).
+
 ## Deployment
 
 Hosted with GitHub Pages at the live URL above.
-
-## To do
-
-- [ ] Replace the `#` placeholder links on four project cards with real repositories
-- [ ] Add the computer-vision and NLP projects above to the Featured Projects section
-- [ ] Add a short `<meta name="description">` and Open Graph tags for link previews
 
 ## Author
 
